@@ -1,0 +1,34 @@
+{{>header}}
+
+<div id="result-container">
+<h2>Results</h2>
+
+<p>Thank you for your interest in donating blood, {{donor.firstName}}</p>
+
+<h3>Your Data:</h3>
+
+<p>Age: {{donor.age}}</p>
+<p>Weight: {{donor.weight}}</p>
+
+<h3>Your results:</h3>
+
+<p>{{resultMessage}}</p>
+
+<!--    display ineligible reasons if there are any-->
+    <ul>
+    {{#ineligibleReasons}}
+        <li>{{.}}</li>
+    {{/ineligibleReasons}}
+    </ul>
+
+    {{^ineligibleReasons}}
+    <a href = "https://www.mbc.org/donate-blood/donor-eligibility/">Continue checking eligibility</a>
+    {{/ineligibleReasons}}
+</div>
+
+
+<div id="navigation">
+<a href="/">Return to home page</a>
+</div>
+{{>footer}}
+
